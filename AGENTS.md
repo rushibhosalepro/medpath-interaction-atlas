@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## MedPath implementation decisions
+
+- Run the Relate WASM database only in a dedicated browser worker, keeping medication lists and analysis off the server and SSR path.
+- Generate the committed single-file graph and browser seed from the same curated CSV inputs; the browser loads the exported seed, not the `.rl` file.
+- Keep Cypher rule definitions in `queries/` and keep app-side code focused on collecting parameters and presenting graph results.
